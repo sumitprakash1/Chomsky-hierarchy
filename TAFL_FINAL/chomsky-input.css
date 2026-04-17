@@ -1,0 +1,302 @@
+/* ═══════════════════════════════════════════════════════════════
+   chomsky-input.css
+   Styles for the controlled keyboard, input display, and result
+   panel.  Designed to integrate cleanly with the existing project.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Section wrapper ── */
+#chomsky-input-section {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto 60px;
+    padding: 0 20px;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* ── Section heading (inserted by index.html) ── */
+.input-section-title {
+    font-size: 22px;
+    font-weight: 600;
+    color: #2d3436;
+    margin-bottom: 18px;
+    letter-spacing: 0.3px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   DISPLAY FIELD
+   ═══════════════════════════════════════════════════════════════ */
+.chomsky-display {
+    width: 100%;
+    min-height: 56px;
+    padding: 14px 20px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 2px solid #dcdde1;
+    border-radius: 10px;
+    font-size: 22px;
+    font-family: 'Courier New', Courier, monospace;
+    color: #2d3436;
+    letter-spacing: 2px;
+    word-break: break-all;
+    position: relative;
+    transition: border-color 0.2s;
+    cursor: default;
+    user-select: none;
+    margin-bottom: 12px;
+}
+
+.chomsky-display:empty::before,
+.chomsky-display[data-placeholder]:not(.has-content)::before {
+    content: attr(data-placeholder);
+    color: #b2bec3;
+    font-size: 15px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    letter-spacing: 0;
+    pointer-events: none;
+}
+
+.chomsky-display.has-content {
+    border-color: #74b9ff;
+    box-shadow: 0 0 0 3px rgba(116, 185, 255, 0.15);
+}
+
+/* blinking cursor at end */
+.chomsky-display.has-content::after {
+    content: "│";
+    color: #3498db;
+    animation: blink 1s step-end infinite;
+    font-weight: 100;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   KEYBOARD CONTAINER
+   ═══════════════════════════════════════════════════════════════ */
+.chomsky-keyboard {
+    background: #f8f9fa;
+    border: 2px solid #dcdde1;
+    border-radius: 14px;
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+/* ── Generic row ── */
+.kbd-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   BUTTON BASE
+   ═══════════════════════════════════════════════════════════════ */
+.chomsky-keyboard button {
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.12s, transform 0.08s, box-shadow 0.12s, opacity 0.15s;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    position: relative;
+}
+
+.chomsky-keyboard button:active:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+}
+
+.chomsky-keyboard button:disabled {
+    opacity: 0.32;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* ── Symbol buttons (a–z) ── */
+.sym-btn {
+    width: 38px;
+    height: 38px;
+    background: #ffffff;
+    color: #2d3436;
+    border: 1.5px solid #dcdde1;
+    text-transform: lowercase;
+}
+
+.sym-btn:hover:not(:disabled) {
+    background: #f0f4ff;
+    border-color: #74b9ff;
+    color: #0984e3;
+}
+
+/* ── Digit buttons ── */
+.digit-btn {
+    width: 38px;
+    height: 38px;
+    background: #f0f4ff;
+    color: #0d47a1;
+    border: 1.5px solid #bbdefb;
+}
+
+.digit-btn:hover:not(:disabled) {
+    background: #dbeeff;
+    border-color: #74b9ff;
+}
+
+/* ── Operator buttons ── */
+.op-btn {
+    padding: 0 14px;
+    height: 38px;
+    background: #ffeaa7;
+    color: #6c5ce7;
+    border: 1.5px solid #fdcb6e;
+    font-size: 13px;
+    min-width: 52px;
+}
+
+.op-btn:hover:not(:disabled) {
+    background: #fdcb6e;
+    border-color: #e17055;
+    color: #2d3436;
+}
+
+/* ── Control buttons ── */
+.ctrl-btn {
+    padding: 0 22px;
+    height: 42px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.back-btn {
+    background: #dfe6e9;
+    color: #636e72;
+    border: 1.5px solid #b2bec3;
+}
+
+.back-btn:hover:not(:disabled) {
+    background: #b2bec3;
+    color: #2d3436;
+}
+
+.clear-btn {
+    background: #ffe3e3;
+    color: #c0392b;
+    border: 1.5px solid #fab1a0;
+}
+
+.clear-btn:hover:not(:disabled) {
+    background: #fab1a0;
+    color: #c0392b;
+}
+
+.analyze-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #ffffff;
+    border: 1.5px solid transparent;
+    letter-spacing: 0.8px;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.35);
+    padding: 0 30px;
+}
+
+.analyze-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #5a71d6 0%, #6a3d94 100%);
+    box-shadow: 0 6px 18px rgba(102, 126, 234, 0.45);
+}
+
+.analyze-btn:disabled {
+    background: #b2bec3;
+    box-shadow: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESULT PANEL
+   ═══════════════════════════════════════════════════════════════ */
+.chomsky-result {
+    margin-bottom: 14px;
+    min-height: 0;
+    transition: min-height 0.3s;
+}
+
+.chomsky-result.result-visible {
+    animation: slideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.result-badge {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 22px;
+    border-radius: 12px;
+    border: 2px solid;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+}
+
+.result-icon {
+    font-size: 34px;
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.result-text {
+    flex: 1;
+}
+
+.result-label {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    letter-spacing: 0.3px;
+}
+
+.result-explanation {
+    font-size: 14px;
+    line-height: 1.65;
+    color: #2f3640;
+    margin-bottom: 10px;
+}
+
+.result-confidence {
+    font-size: 12px;
+    color: #636e72;
+    border-top: 1px solid rgba(0,0,0,0.08);
+    padding-top: 8px;
+    margin-top: 4px;
+}
+
+.conf-label {
+    font-weight: 600;
+    margin-right: 4px;
+}
+
+.conf-value {
+    font-style: italic;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════════════════════ */
+@media (max-width: 600px) {
+    .sym-btn, .digit-btn { width: 32px; height: 32px; font-size: 12px; }
+    .op-btn  { padding: 0 10px; height: 34px; font-size: 12px; min-width: 44px; }
+    .ctrl-btn { padding: 0 14px; height: 36px; font-size: 12px; }
+    .chomsky-display { font-size: 18px; }
+}

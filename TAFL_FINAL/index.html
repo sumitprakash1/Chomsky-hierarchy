@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chomsky Hierarchy Tool</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- NEW: keyboard + result styles -->
+    <link rel="stylesheet" href="chomsky-input.css">
+</head>
+
+<body>
+
+    <div class="navbar">
+        <div class="leftNav">
+            <div class="logo"></div>
+            <div class="title">Chomsky Hierarchy Visualization Tool</div>
+        </div>
+        <!-- ── NEW: Tab navigation ── -->
+        <div class="tab-nav">
+            <button class="tab-btn active" data-tab="home" onclick="switchTab('home')">Home</button>
+            <button class="tab-btn" data-tab="classifier" onclick="switchTab('classifier')">Language Classifier</button>
+            <button class="tab-btn" data-tab="gallery" onclick="switchTab('gallery')">Machine Gallery</button>
+            <button class="tab-btn" data-tab="table" onclick="switchTab('table')">Table</button>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         TAB: HOME
+         ══════════════════════════════════════ -->
+    <div id="tab-home" class="tab-panel active">
+
+        <div class="main">
+            <div class="left">
+                <div id="info">
+                    <h1>Chomsky Hierarchy</h1>
+                    <p>The Chomsky hierarchy is a containment hierarchy of formal grammars ranked by their structural
+                        complexity.</p>
+                    <p><b>Click on a Circle to see info here, or a Machine Card below to see a Pop-up Diagram.</b></p>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="right">
+                <div>
+                    <h2 class="diagramTitle">Chomsky Hierarchy Diagram</h2>
+
+                    <!-- ORIGINAL DIAGRAM -->
+                    <div class="diagramContainer">
+                        <div class="circle re" onclick="updatePanel('re'); showZoom('re')">
+                            RE
+                            <div class="circle cs" onclick="event.stopPropagation(); updatePanel('cs'); showZoom('cs')">
+                                CSL
+                                <div class="circle cf"
+                                    onclick="event.stopPropagation(); updatePanel('cf'); showZoom('cf')">
+                                    CFL
+                                    <div class="circle reg"
+                                        onclick="event.stopPropagation(); updatePanel('reg'); showZoom('reg')">
+                                        REG
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ZOOM VIEW -->
+                    <div id="zoomView" style="display:none;"></div>
+                </div>
+            </div>
+        </div>
+        <div class="hg-container">
+            <h2 class="hg-title">Hierarchy Game</h2>
+            <p class="hg-subtitle">Drag, arrange, and test your understanding</p>
+
+            <div class="hg-dropzone" id="hgDrop"></div>
+
+            <div class="hg-cards" id="hgCards">
+                <div class="hg-card" draggable="true">REG</div>
+                <div class="hg-card" draggable="true">CFL</div>
+                <div class="hg-card" draggable="true">CSL</div>
+                <div class="hg-card" draggable="true">RE</div>
+            </div>
+
+            <button class="hg-btn" onclick="checkHierarchy()">
+                <span>Check</span>
+            </button>
+            <div class="hg-result" id="hgResult"></div>
+        </div>
+
+    </div><!-- /tab-home -->
+
+    <!-- ══════════════════════════════════════
+         TAB: LANGUAGE CLASSIFIER
+         ══════════════════════════════════════ -->
+    <div id="tab-classifier" class="tab-panel">
+
+        <div class="inputCenter" style="margin-top: 40px; padding-bottom: 60px;">
+            <h2 style="margin-bottom: 6px;">Language Classifier</h2>
+            <p style="color:#636e72; font-size:14px; margin-bottom:24px; text-align:center; max-width:600px;">
+                Build a formal language expression using the on-screen keyboard, then click
+                <strong>Analyze</strong> to classify it in the Chomsky Hierarchy.
+            </p>
+
+            <!-- Classifier result zoom view — NEW compact diagram container -->
+            <div id="classifierZoomWrap" style="display:none; width:100%; max-width:560px; margin-bottom:28px;">
+                <h3 style="text-align:center; color:#2d3436; margin-bottom:12px; font-size:15px;">Hierarchy Position
+                </h3>
+                <div id="classifierZoomView" style="width:100%;"></div>
+            </div>
+
+            <!-- input-system.js mounts the display, keyboard, and result here -->
+            <div id="chomsky-input-section"></div>
+        </div>
+
+    </div><!-- /tab-classifier -->
+
+    <!-- ══════════════════════════════════════
+         TAB: MACHINE GALLERY
+         ══════════════════════════════════════ -->
+    <div id="tab-gallery" class="tab-panel">
+
+        <div class="inputCenter" style="margin-top: 40px; padding-bottom: 60px;">
+            <h2 style="margin-bottom: 20px;">Abstract Machine Gallery</h2>
+            <p style="color:#636e72; font-size:14px; margin-bottom:28px; text-align:center; max-width:600px;">
+                Click a machine card to enter an input string and view its representation.
+            </p>
+
+            <div class="machine-container">
+                <div class="machine-card" onclick="openMachineDemo('reg')">
+                    <div class="machine-card-icon">FA</div>
+                    <strong>Finite Automaton</strong>
+                    <div class="type-tag">Type 3 · Regular</div>
+                </div>
+                <div class="machine-card" onclick="openMachineDemo('cf')">
+                    <div class="machine-card-icon">PDA</div>
+                    <strong>Pushdown Automaton</strong>
+                    <div class="type-tag">Type 2 · Context-Free</div>
+                </div>
+                <div class="machine-card" onclick="openMachineDemo('cs')">
+                    <div class="machine-card-icon">LBA</div>
+                    <strong>Linear Bounded Automaton</strong>
+                    <div class="type-tag">Type 1 · Context-Sensitive</div>
+                </div>
+                <div class="machine-card" onclick="openMachineDemo('re')">
+                    <div class="machine-card-icon">TM</div>
+                    <strong>Turing Machine</strong>
+                    <div class="type-tag">Type 0 · Recursively Enumerable</div>
+                </div>
+            </div>
+
+            <!-- Machine demo panel -->
+            <div id="machineDemo" class="machine-demo-panel" style="display:none;">
+                <div id="machineDemoBody"></div>
+            </div>
+        </div>
+
+    </div><!-- /tab-gallery -->
+
+    <!-- ══════════════════════════════════════
+         TAB: TABLE
+         ══════════════════════════════════════ -->
+    <div id="tab-table" class="tab-panel">
+
+        <div class="tableSection" style="padding: 40px 0 60px;">
+            <h2>Chomsky Hierarchy Table</h2>
+            <table class="chomskyTable">
+                <tr>
+                    <th>Type</th>
+                    <th>Language</th>
+                    <th>Grammar</th>
+                    <th>Machine</th>
+                </tr>
+                <tr>
+                    <td>Type 3</td>
+                    <td>Regular</td>
+                    <td>Right/Left Linear</td>
+                    <td>Finite Automaton</td>
+                </tr>
+                <tr>
+                    <td>Type 2</td>
+                    <td>Context Free</td>
+                    <td>CFG</td>
+                    <td>Pushdown Automaton</td>
+                </tr>
+                <tr>
+                    <td>Type 1</td>
+                    <td>Context Sensitive</td>
+                    <td>CSG</td>
+                    <td>Linear Bounded Automaton</td>
+                </tr>
+                <tr>
+                    <td>Type 0</td>
+                    <td>Recursively Enumerable</td>
+                    <td>Unrestricted</td>
+                    <td>Turing Machine</td>
+                </tr>
+            </table>
+        </div>
+
+    </div><!-- /tab-table -->
+
+    <!-- MODAL (unchanged — still used by Home tab) -->
+    <div id="machineModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Scripts — classifier must be loaded BEFORE input-system -->
+    <script src="script (1).js"></script>
+    <script src="classifier.js"></script>
+    <script src="input-system.js"></script>
+    <script src="game.js"></script>
+</body>
+
+</html>
